@@ -1212,6 +1212,18 @@ describe "Int" do
     end
   end
 
+  describe "#each_digit" do
+    it "yields each digit least-significant-digit-first in base 10 by default" do
+      String.build { |str| 123.each_digit { |digit| digit.to_s str, 16 } }
+        .should eq "321"
+    end
+
+    it "yields each digit least-significant-digit-first in alternative number bases" do
+      String.build { |str| 0xbeef.each_digit 16 { |digit| digit.to_s str, 16 } }
+        .should eq "feeb"
+    end
+  end
+
   describe "#digits" do
     it "works for positive numbers or zero" do
       0.digits.should eq([0])

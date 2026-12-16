@@ -703,11 +703,19 @@ struct Int
     digits_count = (Math.log(self.to_f + 1) / Math.log(base)).ceil.to_i
 
     ary = Array(Int32).new(digits_count)
-    while num != 0
-      ary << num.remainder(base).to_i
-      num = num.tdiv(base)
+    each_digit base do |digit|
+      ary << digit
     end
     ary
+  end
+
+  def each_digit(base : Int = 10) : Nil
+    num = self
+
+    while num != 0
+      yield num.remainder(base).to_i
+      num = num.tdiv(base)
+    end
   end
 
   private DIGITS_DOWNCASE = "0123456789abcdefghijklmnopqrstuvwxyz"
